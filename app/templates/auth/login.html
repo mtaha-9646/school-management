@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign in · ROC{% endblock %}
+{% block content %}
+<section class="mx-auto flex max-w-5xl flex-col items-center justify-center px-6 py-24">
+  <div class="w-full max-w-lg rounded-3xl border border-slate-800/80 bg-slate-900/60 p-10 shadow-2xl shadow-black/50">
+    <h1 class="text-2xl font-semibold text-white">Welcome back</h1>
+    <p class="mt-2 text-sm text-slate-300">Sign in to access your dashboard and observation feed.</p>
+    <form method="post" class="mt-8 space-y-5">
+      {{ form.hidden_tag() }}
+      <div>
+        <label class="text-sm font-medium text-slate-200">Email</label>
+        {{ form.email(class_="mt-2 w-full rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-primary-500 focus:ring-primary-500") }}
+        {% for error in form.email.errors %}<p class="mt-1 text-xs text-rose-400">{{ error }}</p>{% endfor %}
+      </div>
+      <div>
+        <label class="text-sm font-medium text-slate-200">Password</label>
+        {{ form.password(class_="mt-2 w-full rounded-2xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-primary-500 focus:ring-primary-500") }}
+        {% for error in form.password.errors %}<p class="mt-1 text-xs text-rose-400">{{ error }}</p>{% endfor %}
+      </div>
+      <div class="pt-2">
+        {{ form.submit(class_="inline-flex w-full items-center justify-center rounded-full bg-primary-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-500/30 transition hover:bg-primary-400") }}
+      </div>
+    </form>
+    <p class="mt-6 text-sm text-slate-400">Need an account? <a class="font-medium text-primary-300 hover:text-primary-200" href="{{ url_for('auth.register') }}">Create one</a>.</p>
+  </div>
+</section>
+{% endblock %}
