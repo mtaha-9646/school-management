@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Responsive Observation & Coaching{% endblock %}
+{% block content %}
+<section class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_#2742f3_0,_rgba(15,23,42,0)_55%)]"></div>
+  <div class="relative mx-auto flex max-w-7xl flex-col gap-16 px-6 py-24 lg:flex-row lg:items-center lg:justify-between lg:py-32">
+    <div class="max-w-2xl space-y-8">
+      <span class="inline-flex items-center gap-2 rounded-full border border-primary-500/40 bg-primary-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-primary-200">School-wide coaching intelligence</span>
+      <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Accelerate instructional growth with observation insights that travel.
+      </h1>
+      <p class="text-lg text-slate-300">
+        The Responsive Observation & Coaching platform unifies classroom evidence, coaching cycles, and growth dashboards—empowering teachers, coaches, and leaders to collaborate on purposeful improvement.
+      </p>
+      <div class="flex flex-col gap-4 sm:flex-row">
+        <a href="{{ url_for('auth.register') }}" class="inline-flex items-center justify-center rounded-full bg-secondary px-6 py-3 text-base font-semibold text-slate-950 shadow-xl shadow-secondary/30 transition hover:bg-pink-500">Create your school space</a>
+        <a href="#features" class="inline-flex items-center justify-center rounded-full border border-slate-700 bg-transparent px-6 py-3 text-base font-semibold text-slate-200 transition hover:border-primary-500 hover:text-white">Explore the platform</a>
+      </div>
+      <dl class="grid gap-6 sm:grid-cols-3">
+        <div class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-5 shadow-lg shadow-black/30">
+          <dt class="text-xs uppercase tracking-widest text-slate-400">Continuum-aligned evidence</dt>
+          <dd class="mt-2 text-2xl font-semibold text-white">360° view</dd>
+        </div>
+        <div class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-5 shadow-lg shadow-black/30">
+          <dt class="text-xs uppercase tracking-widest text-slate-400">Coaching cycles & feedback</dt>
+          <dd class="mt-2 text-2xl font-semibold text-white">Action-ready</dd>
+        </div>
+        <div class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-5 shadow-lg shadow-black/30">
+          <dt class="text-xs uppercase tracking-widest text-slate-400">Leadership analytics</dt>
+          <dd class="mt-2 text-2xl font-semibold text-white">Insightful</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="relative flex w-full max-w-xl flex-col gap-6 rounded-3xl border border-slate-800/80 bg-slate-900/40 p-6 shadow-2xl shadow-black/60 backdrop-blur">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-white">Live coaching snapshot</h2>
+        <span class="inline-flex items-center gap-2 rounded-full bg-primary-500/20 px-3 py-1 text-xs font-semibold text-primary-200"><span class="h-2 w-2 rounded-full bg-secondary"></span> Syncing</span>
+      </div>
+      <div class="grid gap-4">
+        <div class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-4">
+          <div class="flex items-center justify-between text-sm text-slate-400">
+            <span>Teaching for Effective Learning</span>
+            <span class="text-primary-300">Exemplary</span>
+          </div>
+          <div class="mt-3 h-2 rounded-full bg-slate-800">
+            <div class="h-2 rounded-full bg-gradient-to-r from-secondary via-primary-400 to-primary-600" style="width: 82%"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-4">
+          <div class="flex items-center justify-between text-sm text-slate-400">
+            <span>Effective Assessment</span>
+            <span class="text-secondary">Developing</span>
+          </div>
+          <div class="mt-3 h-2 rounded-full bg-slate-800">
+            <div class="h-2 rounded-full bg-gradient-to-r from-secondary via-secondary/80 to-primary-500" style="width: 54%"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-4">
+          <div class="flex items-center justify-between text-sm text-slate-400">
+            <span>Coaching cycle completion</span>
+            <span class="text-primary-300">4 / 6</span>
+          </div>
+          <div class="mt-3 h-2 rounded-full bg-slate-800">
+            <div class="h-2 rounded-full bg-gradient-to-r from-primary-400 to-primary-600" style="width: 66%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-primary-500/30 bg-primary-500/10 p-5 text-sm text-primary-100">
+        "I can see each teacher's growth narrative alongside the evidence that matters."
+        <span class="mt-2 block text-xs text-primary-200">— Instructional Coach, FuturePath Academy</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="features" class="border-t border-slate-800/60 bg-slate-950/70 py-20">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid gap-10 lg:grid-cols-3">
+      <div class="space-y-4">
+        <span class="inline-flex items-center rounded-full border border-primary-500/30 bg-primary-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary-200">Why schools choose ROC</span>
+        <h2 class="text-3xl font-semibold text-white">Designed for collaborative improvement journeys.</h2>
+        <p class="text-base text-slate-400">
+          Connect observations, coaching cycles, assessment evidence, and leadership analytics in a single responsive workspace engineered for the modern school.
+        </p>
+      </div>
+      <div class="lg:col-span-2 grid gap-6 sm:grid-cols-2">
+        <article class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-6 shadow-lg shadow-black/30">
+          <h3 class="text-lg font-semibold text-white">Continuum customization</h3>
+          <p class="mt-2 text-sm text-slate-300">Digitize any practice continuum, tailor descriptors, and embed exemplars so feedback is always anchored to shared language.</p>
+        </article>
+        <article class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-6 shadow-lg shadow-black/30">
+          <h3 class="text-lg font-semibold text-white">Observation workflows</h3>
+          <p class="mt-2 text-sm text-slate-300">Capture notes, artifacts, and next steps—even offline—then sync seamlessly when back online.</p>
+        </article>
+        <article class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-6 shadow-lg shadow-black/30">
+          <h3 class="text-lg font-semibold text-white">Coaching cycle studio</h3>
+          <p class="mt-2 text-sm text-slate-300">Manage goals, action plans, and reflections while looping in peer observers and mentors.</p>
+        </article>
+        <article class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-6 shadow-lg shadow-black/30">
+          <h3 class="text-lg font-semibold text-white">Leadership analytics</h3>
+          <p class="mt-2 text-sm text-slate-300">Visualize progress across schools with interactive heatmaps, KPI alignment, and exportable reports.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="border-t border-slate-800/60 bg-slate-950 py-20">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2">
+    <div class="space-y-6">
+      <h2 class="text-3xl font-semibold text-white">Ready for deployment on PythonAnywhere.</h2>
+      <p class="text-base text-slate-300">Deploy with a WSGI entrypoint, environment-based configuration, and database migrations tailored for managed hosting.</p>
+      <ul class="space-y-3 text-sm text-slate-300">
+        <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-secondary"></span>Secure authentication, role scaffolding, and API endpoints ready for extension.</li>
+        <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-secondary"></span>Tailwind + Flowbite UI components deliver a modern responsive experience.</li>
+        <li class="flex items-start gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-secondary"></span>Modular Flask blueprints support rapid feature iteration.</li>
+      </ul>
+    </div>
+    <div class="rounded-3xl border border-slate-800/80 bg-slate-900/60 p-8 shadow-xl shadow-black/40">
+      <h3 class="text-lg font-semibold text-white">Launch checklist</h3>
+      <ol class="mt-4 space-y-3 text-sm text-slate-300">
+        <li class="flex items-start gap-3"><span class="mt-1 h-6 w-6 rounded-full bg-primary-500/20 text-center text-xs font-semibold leading-6 text-primary-200">1</span>Configure environment variables (SECRET_KEY, DATABASE_URL) in PythonAnywhere.</li>
+        <li class="flex items-start gap-3"><span class="mt-1 h-6 w-6 rounded-full bg-primary-500/20 text-center text-xs font-semibold leading-6 text-primary-200">2</span>Run database migrations with <code class="rounded bg-slate-800 px-2 py-1 text-xs text-slate-200">flask db upgrade</code>.</li>
+        <li class="flex items-start gap-3"><span class="mt-1 h-6 w-6 rounded-full bg-primary-500/20 text-center text-xs font-semibold leading-6 text-primary-200">3</span>Point the WSGI configuration to <code class="rounded bg-slate-800 px-2 py-1 text-xs text-slate-200">wsgi.py</code>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}

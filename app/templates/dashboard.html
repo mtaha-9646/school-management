@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ROC{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-6 py-12">
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary-200">Welcome back</p>
+      <h1 class="mt-2 text-3xl font-semibold text-white">{{ current_user.first_name }} {{ current_user.last_name }}</h1>
+      <p class="mt-3 max-w-2xl text-sm text-slate-300">
+        Track your continuum progress, upcoming observations, and coaching cycle milestones in one responsive view.
+      </p>
+    </div>
+    <a href="#" class="inline-flex items-center justify-center rounded-full bg-secondary px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-secondary/40 transition hover:bg-pink-500">Schedule observation</a>
+  </div>
+  <div class="mt-10 grid gap-6 lg:grid-cols-3">
+    <section class="lg:col-span-2 space-y-6">
+      <div class="rounded-3xl border border-slate-800/70 bg-slate-900/60 p-6 shadow-lg shadow-black/40">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-white">Continuum focus areas</h2>
+          <a href="#" class="text-xs font-semibold uppercase tracking-widest text-primary-200">View details</a>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          {% for domain, info in domain_progress.items() %}
+          <article class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-5">
+            <div class="flex items-center justify-between text-sm">
+              <p class="font-semibold text-white">{{ domain }}</p>
+              <span class="text-slate-400">{{ info.count }} observations</span>
+            </div>
+            <div class="mt-3 h-2 rounded-full bg-slate-800">
+              {% if info.current_level %}
+              <div class="h-2 rounded-full bg-gradient-to-r from-secondary via-primary-400 to-primary-600" style="width: {{ (info.current_level.level / 6) * 100 }}%"></div>
+              {% else %}
+              <div class="h-2 rounded-full bg-slate-700" style="width: 10%"></div>
+              {% endif %}
+            </div>
+            <p class="mt-3 text-xs text-slate-300">
+              {% if info.current_level %}
+                Current best-fit: <span class="font-medium text-primary-200">{{ info.current_level.label }}</span>
+              {% else %}
+                No rating yet — schedule an observation.
+              {% endif %}
+            </p>
+          </article>
+          {% else %}
+          <p class="col-span-full rounded-2xl border border-dashed border-slate-800/70 bg-slate-950/40 p-6 text-sm text-slate-400">
+            No observations logged yet. Once your coach adds evidence, continuum progress will bloom here.
+          </p>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="rounded-3xl border border-slate-800/70 bg-slate-900/60 p-6 shadow-lg shadow-black/40">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-white">Coaching cycle timeline</h2>
+          <button class="text-xs font-semibold uppercase tracking-widest text-primary-200">New cycle</button>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          {% for cycle in current_user.coaching_cycles %}
+          <article class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-5">
+            <p class="text-sm font-semibold text-white">{{ cycle.goal }}</p>
+            <p class="mt-2 text-xs text-slate-300">Status: <span class="font-semibold text-primary-200">{{ cycle.status|replace('_', ' ') }}</span></p>
+            <p class="mt-2 text-xs text-slate-400">Target date: {{ cycle.target_date.strftime('%b %d, %Y') if cycle.target_date else 'TBD' }}</p>
+          </article>
+          {% else %}
+          <p class="col-span-full rounded-2xl border border-dashed border-slate-800/70 bg-slate-950/40 p-6 text-sm text-slate-400">
+            Launch a coaching cycle to unlock personalized action plans, resources, and reflections.
+          </p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    <aside class="space-y-6">
+      <div class="rounded-3xl border border-slate-800/70 bg-slate-900/60 p-6 shadow-lg shadow-black/40">
+        <h2 class="text-lg font-semibold text-white">Upcoming observations</h2>
+        <ul class="mt-4 space-y-4 text-sm text-slate-300">
+          {% for observation in current_user.observations_received|selectattr('completed_at', '==', None)|list %}
+          <li class="rounded-2xl border border-slate-800/80 bg-slate-950/60 p-4">
+            <p class="font-semibold text-white">{{ observation.domain.name }}</p>
+            <p class="text-xs text-slate-400">Scheduled for {{ observation.scheduled_for.strftime('%b %d, %Y') }}</p>
+          </li>
+          {% else %}
+          <li class="rounded-2xl border border-dashed border-slate-800/70 bg-slate-950/40 p-4 text-slate-400">
+            No upcoming observations. Coordinate with your coach to plan the next visit.
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-primary-500/40 bg-primary-500/10 p-6 shadow-lg shadow-primary-500/30">
+        <h2 class="text-lg font-semibold text-primary-100">Resource spotlight</h2>
+        <p class="mt-3 text-sm text-primary-100/80">Explore targeted strategies to boost formative assessment. Curated videos, WAGOLLs, and checklists await.</p>
+        <a href="#" class="mt-4 inline-flex items-center justify-center rounded-full bg-primary-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary-400">Browse playlist</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
